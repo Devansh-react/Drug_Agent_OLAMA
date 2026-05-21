@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - FASTAPI_ENV=development
+    depends_on:
+      - db
+      - redis
+      - chroma
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: chembotuser
+      POSTGRES_PASSWORD: dummy_postgres_pass_change_me_12345
+      POSTGRES_DB: chembot_db
+    ports:
+      - "5432:5432"
+  redis:
+    image: redis:6
+    ports:
+      - "6379:6379"
+  chroma:
+    image: ghcr.io/chroma-core/chromadb:latest
+    ports:
+      - "8000:8000"
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"

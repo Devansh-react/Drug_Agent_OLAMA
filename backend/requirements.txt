@@ -1,0 +1,15 @@
+fastapi>=0.95.0
+uvicorn[standard]>=0.20.0
+pydantic>=1.10.0
+sqlalchemy>=1.4
+psycopg2-binary>=2.9
+redis>=4.0
+python-dotenv>=1.0
+requests>=2.28
+pyjwt>=2.7
+pytest>=7.0
+streamlit>=1.30
+httpx>=0.24
+# Optional heavy deps (commented):
+# rdkit-pypi
+# chromadb
